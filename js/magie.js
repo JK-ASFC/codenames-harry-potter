@@ -115,20 +115,20 @@
 
   /* ---------- Étincelles et effets ---------- */
   let grains = [], eclairs = [], fusees = [];
-  const TEINTES = { r: ["#ff5a36", "#ffb13d", "#ffe08a"], b: ["#6db8ff", "#d5ecff", "#3d86e0"], n: ["#e8dcc2", "#b9ab8e", "#8d8269"], x: ["#39ff7a", "#b8ffcf", "#0fae4b"], or: ["#ffe9a8", "#ffc94d", "#fff8de"] };
+  const TEINTES = { r: ["#ff5a36", "#ffb13d", "#ffe08a"], b: ["#4fd07f", "#d9e6df", "#1f9a52"], n: ["#e8dcc2", "#b9ab8e", "#8d8269"], x: ["#a875ff", "#eadcff", "#6a35d6"], or: ["#ffe9a8", "#ffc94d", "#fff8de"] };
   const grain = (x, y, c, o) => { if (grains.length < 700) grains.push({ x, y, vx: 0, vy: 0, g: 0, f: 0.98, r: 2, t: 0, d: 1, genre: "etoile", a: H(0, TAU), va: H(-4, 4), c: TEINTES[c][Math.floor(Math.random() * 3)], ...o }); };
   function gerbe(x, y, c, n, v, o) { for (let i = 0; i < n; i++) { const a = H(0, TAU), q = H(0.2, 1) * v; grain(x, y, c, { vx: Math.cos(a) * q, vy: Math.sin(a) * q, g: 130, r: H(1.5, 4), d: H(0.5, 1.2), ...(o ? o() : {}) }); } }
   const centre = (n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, g: r.left, s: r.top }; };
   function image(dt) {
     E.setTransform(dpr, 0, 0, dpr, 0, 0); E.clearRect(0, 0, W, Ht);
     fusees = fusees.filter((f) => { if ((f.t -= dt) > 0) return true; gerbe(f.x, f.y, f.c, 46, 330); gerbe(f.x, f.y, "or", 18, 200); return false; });
-    eclairs = eclairs.filter((l) => { l.t += dt; E.globalAlpha = Math.max(0, 1 - l.t / 0.55); E.lineJoin = "round"; [[11, "rgba(40,255,120,.35)"], [4, "#7dffa9"], [1.500, "#fff"]].forEach(([w, c]) => { E.lineWidth = w; E.strokeStyle = c; E.beginPath(); l.p.forEach(([x, y], i) => (i ? E.lineTo(x, y) : E.moveTo(x, y))); E.stroke(); }); return l.t < 0.55; });
+    eclairs = eclairs.filter((l) => { l.t += dt; E.globalAlpha = Math.max(0, 1 - l.t / 0.55); E.lineJoin = "round"; [[11, "rgba(150,90,255,.4)"], [4, "#c9a8ff"], [1.500, "#fff"]].forEach(([w, c]) => { E.lineWidth = w; E.strokeStyle = c; E.beginPath(); l.p.forEach(([x, y], i) => (i ? E.lineTo(x, y) : E.moveTo(x, y))); E.stroke(); }); return l.t < 0.55; });
     grains = grains.filter((p) => {
       p.t += dt; if (p.t > p.d) return false; if (p.t < 0) return true;
       const k = p.t / p.d, f = Math.pow(p.f, dt * 60); p.vx *= f; p.vy = p.vy * f + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt;
       E.globalAlpha = (1 - k) * (p.genre === "fumee" ? 0.42 : 1); E.fillStyle = p.c;
       if (p.genre === "fumee") { E.beginPath(); E.arc(p.x, p.y, p.r * (1 + 2.2 * k), 0, TAU); E.fill(); }
-      else if (p.genre === "plume") { E.save(); E.translate(p.x + Math.sin(p.a) * 12, p.y); E.rotate(Math.sin(p.a) * 0.9); E.beginPath(); E.ellipse(0, 0, p.r * 0.9, p.r * 3.4, 0, 0, TAU); E.fill(); E.fillStyle = "#fff8"; E.fillRect(-0.4, -p.r * 3.4, 0.8, p.r * 8); E.restore(); }
+      else if (p.genre === "serpent") { E.save(); E.translate(p.x, p.y); E.strokeStyle = p.c; E.lineWidth = p.r * 0.9; E.lineCap = "round"; E.beginPath(); for (let i = 0; i <= 12; i++) { const q = (i - 6) * p.r * 0.75; E.lineTo(Math.sin(p.a * 2 + i * 0.8) * p.r * 1.3, q); } E.stroke(); E.restore(); }
       else { const r = p.r * (1 - k * 0.5); E.save(); E.translate(p.x, p.y); E.rotate(p.a); E.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * 0.35 : r * 1.7, a = i * Math.PI / 4; E.lineTo(Math.cos(a) * q, Math.sin(a) * q); } E.fill(); E.restore(); }
       return true;
     });
@@ -140,7 +140,7 @@
     carte(c, n) { // à l'instant où une carte se retourne
       if (calme || !n) return; const o = centre(n); if (o.y < -50 || o.y > Ht + 50) return;
       if (c === "r") for (let i = 0; i < 46; i++) grain(o.g + H(0, o.w), o.s + o.h * H(0.5, 1), "r", { vx: H(-40, 40), vy: H(-260, -60), g: -60, r: H(1.5, 4), d: H(0.5, 1.3), t: -H(0.1, 0.4) });
-      if (c === "b") { gerbe(o.x, o.y, "b", 22, 220); for (let i = 0; i < 12; i++) grain(o.x + H(-o.w, o.w) / 2, o.y, "b", { vx: H(-70, 70), vy: H(-190, -60), g: 190, r: H(2.500, 4.500), d: H(1.2, 2), genre: "plume", va: H(2, 5) }); }
+      if (c === "b") { gerbe(o.x, o.y, "b", 22, 220); for (let i = 0; i < 12; i++) grain(o.x + H(-o.w, o.w) / 2, o.y, "b", { vx: H(-70, 70), vy: H(-190, -60), g: 190, r: H(2.500, 4.500), d: H(1.2, 2), genre: "serpent", va: H(2, 5) }); }
       if (c === "n") for (let i = 0; i < 18; i++) grain(o.x + H(-o.w, o.w) * 0.35, o.y + H(-o.h, o.h) * 0.3, "n", { vx: H(-45, 45), vy: H(-60, -8), r: H(7, 17), d: H(0.7, 1.4), genre: "fumee" });
       if (c === "x") {
         for (let j = 0; j < 3; j++) { const p = []; let x = o.x + H(-160, 160); for (let i = 0; i <= 12; i++) p.push([x + (o.x - x) * (i / 12) + (i && i < 12 ? H(-26, 26) : 0), o.y * (i / 12)]); eclairs.push({ p, t: -j * 0.07 }); }

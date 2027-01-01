@@ -2,14 +2,14 @@
 (function () {
   "use strict";
   const T = window.CN_T;
-  const DESSINS = { // flamme, plume, parapluie, crâne : la couleur n'est jamais le seul repère
+  const DESSINS = { // flamme, serpent, parapluie, crâne : la couleur n'est jamais le seul repère
     r: '<path d="M12.5 2c1 4-4.500 6-4.500 11 0 1 .4 2 1 2.600C8.500 12.500 11 11.500 11.500 9c2 1.500 2.700 3.500 2.300 5.500.9-.5 1.400-1.400 1.500-2.500 1.700 1.700 2.200 5-.1 7.300-1 1-2.200 1.700-3.700 1.700-4 0-7-2.800-7-6.800C4.500 8.500 10.500 7 12.500 2z"/>',
-    b: '<path d="M21 2C12 2.500 6 7 5.500 14.500L3 21l1.500.6 2-4.600C14 17.500 20 12 21 2zM8 14.800c2-4 4.800-6.800 8.500-8.800-2.700 2.800-5.300 5.700-7.300 8.900z"/>',
+    b: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M4 20.500c3.500 1.500 14 1.500 14-2.500 0-4.500-11-2.500-11-7C7 8 11 7.500 14 7.300"/><path d="M12.500 7.400c0-2.600 2-4.400 4.600-4.400 2.300 0 4.400 1.700 4.400 3.500 0 2-2 3.700-4.600 3.700-2.500 0-4.400-1-4.400-2.800zM17.300 5a.9.9 0 1 0 0 1.800.9.9 0 0 0 0-1.800z" fill-rule="evenodd"/><path fill="none" stroke="currentColor" d="M21 7.500l2 1.300m-2-1.300 1.300 2.300"/>',
     n: '<path d="M12 2a10 10 0 0 0-10 10c1.700-1.500 3.400-1.500 5 0 1.200-1.400 2.600-1.900 4-1.600V18.500a1.500 1.500 0 0 1-3 0H6a3.500 3.500 0 0 0 7 0V10.400c1.400-.3 2.800.2 4 1.600 1.600-1.500 3.300-1.500 5 0A10 10 0 0 0 12 2z"/>',
     x: '<path fill-rule="evenodd" d="M12 2c-5 0-9 3.500-9 8.300 0 3 1.500 5.200 4 6.500V21h2.200v-2.500h1.600V21h2.400v-2.500h1.600V21H17v-4.200c2.500-1.300 4-3.500 4-6.500C21 5.500 17 2 12 2zM8.300 9a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400zm7.400 0a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400zM12 13.500l1.200 2.300h-2.400z"/>'
   };
   const dessin = (c) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${DESSINS[c]}</svg>`;
-  const NOMS = { r: T("rouge"), b: T("bleu"), n: T("Moldu"), x: T("carte noire") };
+  const NOMS = { r: T("rouge"), b: T("vert"), n: T("Moldu"), x: T("carte noire") };
   const COUPES = { Chocogrenouille: "Choco\u00adgrenouille", Impardonnable: "Impar\u00addonnable", Expelliarmus: "Expelli\u00adarmus", Sectumsempra: "Sectum\u00adsempra", Transfiguration: "Trans\u00adfiguration", Unforgivable: "Unfor\u00adgivable" };
   const couper = (m) => m.split(" ").map((x) => COUPES[x] || x).join(" ");
   const longueur = (m) => Math.min(15, Math.max(6, ...couper(m).split(/[ \u00ad-]/).map((x) => x.length)));
