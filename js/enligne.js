@@ -5,7 +5,8 @@
   const $ = (id) => document.getElementById(id);
   const P = new URLSearchParams(location.search);
   const EQ = { r: T("Rouges"), b: T("Bleus") };
-  let dernierDessin = "", retournees = {}, S = null, ecran = false, visee = null, nombre = null, occupe = false, erreur = "", avant = null, minuteurErreur, grandsFans = lire("cnhp.fans", false), confirme = null;
+  const magie = window.CN_MAGIE;
+  let donnees = 0, indiceVu = null, ecritDepuis = 0, dernierDessin = "", retournees = {}, S = null, ecran = false, visee = null, nombre = null, occupe = false, erreur = "", avant = null, minuteurErreur, grandsFans = lire("cnhp.fans", false), confirme = null;
 
   const dire = (m) => { erreur = m; clearTimeout(minuteurErreur); if (m) minuteurErreur = setTimeout(() => { erreur = ""; $("erreur").hidden = true; }, 6000); $("erreur").textContent = m; $("erreur").hidden = !m; };
   let file = Promise.resolve();
@@ -127,8 +128,10 @@
     $("score").insertBefore(el("div", { class: "tour" }, fini ? T("Partie finie") : el("span", { id: "chrono" })), $("score").lastChild);
 
     // cartes
-    if (!avant || avant.manche !== v.manche) retournees = {};
-    else v.reveles.forEach((x, i) => { if (x && !avant.reveles[i]) retournees[i] = Date.now(); });
+    const neuves = [];
+    if (!avant || avant.manche !== v.manche) { retournees = {}; if (!fini && !v.reveles.some(Boolean)) donnees = Date.now(); }
+    else v.reveles.forEach((x, i) => { if (x && !avant.reveles[i]) { retournees[i] = Date.now(); neuves.push(i); } });
+    const finNeuve = fini && avant && avant.phase !== "fin", depuisDonne = Date.now() - donnees;
     $("plateau").replaceChildren(...v.mots.map((mot, i) => {
       const vue = v.reveles[i], c = v.couleurs[i] || (!ecran && S.cle && S.cle[i]);
       const qui = (v.marques[i] || []).map(nomDe).join(", ");
@@ -137,10 +140,16 @@
       if (!vue && (rival && c === "b" || bonus && c === j.equipe)) clic = () => { visee = visee === i ? null : i; dessiner(); };
       const n = carte(mot, { couleur: c, vue, secret: !vue && !!c, visee: visee === i || !!qui, qui, clic });
       const age = Date.now() - (retournees[i] || 0);
-      if (age < 550) { n.classList.add("tourne"); n.style.animationDelay = `-${age}ms`; }
-      return el("li", {}, n);
+      if (age < 750) { n.classList.add("tourne"); n.style.animationDelay = `-${age}ms`; }
+      const li = el("li", {}, n);
+      if (depuisDonne < 1700) { li.className = "donne"; li.style.animationDelay = `${i * 40 - depuisDonne}ms`; } // les cartes arrivent une à une
+      return li;
     }));
-    avant = { manche: v.manche, reveles: v.reveles };
+    // effets : seulement au moment où une carte se retourne, jamais en rechargeant la page
+    neuves.forEach((i) => magie.carte(v.couleurs[i], $("plateau").children[i]));
+    if (neuves.some((i) => v.couleurs[i] === "x")) { $("plateau").classList.add("tremble"); setTimeout(() => $("plateau").classList.remove("tremble"), 600); }
+    if (finNeuve) magie.victoire(v.gagnant);
+    avant = { manche: v.manche, reveles: v.reveles, phase: v.phase };
 
     // indice et fin
     $("fin").hidden = !fini;
@@ -153,9 +162,14 @@
       $("fin").replaceChildren(el("h2", {}, titre), el("p", {}, texte + (duo ? "" : " " + T("Victoires : Rouges {r}, Bleus {b}.", v.victoires))));
     }
     $("indice").hidden = fini;
-    $("indice").replaceChildren(...(v.indice ? [el("div", {}, el("span", { class: "mot-indice" }, v.indice), el("span", { class: "nb" }, v.nombre === M.ILLIMITE ? "∞" : String(v.nombre))),
+    const cleIndice = v.indice && !fini ? [v.manche, v.journal.filter((l) => l.t === "indice").length, v.indice].join() : null, indiceNeuf = cleIndice && cleIndice !== indiceVu;
+    if (indiceNeuf) ecritDepuis = Date.now();
+    indiceVu = cleIndice;
+    $("indice").replaceChildren(...(v.indice ? [el("div", {}, el("span", { class: "mot-indice" + (Date.now() - ecritDepuis < 1000 ? " ecrit" : ""), style: `animation-delay:-${Date.now() - ecritDepuis}ms` }, v.indice), el("span", { class: "nb" }, v.nombre === M.ILLIMITE ? "∞" : String(v.nombre))),
       el("small", { class: "doux" }, v.max ? T(v.max - v.essais > 1 ? "Encore {n} cartes au plus" : "Encore {n} carte au plus", { n: v.max - v.essais }) : T("Autant de cartes que vous voulez"))]
       : [el("p", { class: "doux", style: "margin:auto" }, v.phase === "adversaire" ? T("Au tour des Bleus, joués par le jeu : le Gardien du Secret couvre un mot bleu.") : T(v.tour === "r" ? "Le Gardien du Secret des Rouges cherche un indice…" : "Le Gardien du Secret des Bleus cherche un indice…"))]));
+
+    if (indiceNeuf) magie.indice($("indice").querySelector(".mot-indice"));
 
     // zone d'action
     const donne = v.phase === "indice" && aMoi && gardien && !ecran;
