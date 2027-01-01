@@ -14,6 +14,10 @@ Sur le site, la page `mots.html` permet d'ajouter, de modifier ou de retirer des
 
 Pour changer la liste de tout le monde : tout est dans `js/mots.js`, famille par famille. Un `*` après un mot le réserve aux « grands fans ».
 
+## Langues
+
+Le site existe en français et en anglais : il suit la langue du navigateur, et un bouton en haut permet d'en changer. Les traductions sont dans `js/langue.js`, et les règles sont écrites dans les deux langues dans `regles.html`. La langue des mots se choisit à part, avant de lancer la partie.
+
 ## Partie en ligne
 
 Aucune base de données : la partie vit dans la page de l'appareil qui l'a créée, qui doit rester ouverte. Recharger cette page ne perd rien. Les messages passent par le relais Supabase Realtime déjà utilisé par Loup Garou, sans rien y enregistrer.
@@ -35,6 +39,7 @@ Aucune base de données : la partie vit dans la page de l'appareil qui l'a cré�
 node test/regles.mjs     # règles, mots et cartes clés
 node test/partie.js      # partie complète, un PC et quatre téléphones (Playwright)
 node test/mes-mots.js    # ajouter, modifier, retirer et partager des mots
+node test/anglais.js     # site et partie en anglais
 ```
 
 Polices : IM Fell English et Alegreya Sans (licence OFL, dans `fonts/`).

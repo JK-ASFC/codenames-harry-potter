@@ -67,7 +67,7 @@
       if (!avant || a.c > avant.c) {
         if (!avant && a.t !== "entrer") return;
         let erreur = null;
-        try { M.agir(H.e, id, a, false); } catch (x) { erreur = x.message; }
+        try { M.agir(H.e, id, a, false); } catch (x) { erreur = x.k ? { k: x.k, p: x.p } : { k: "Action refusée." }; }
         if (!erreur) H.pubs[id] = m.p;
         if (Object.keys(H.compteurs).length < 200 || avant) H.compteurs[id] = { c: a.c, m: erreur };
         montrer();
@@ -87,7 +87,7 @@
       const secret = d.s[moi] ? await N.tryOpen(await N.shared(hotePub), d.s[moi]) : null;
       s.cle = secret && secret.manche === d.v.manche ? secret.cle : null;
       const r = d.r[moi];
-      if (attente && r && r.c >= attente.c) { const f = attente; attente = null; clearTimeout(f.minuteur); r.m ? f.ko(new Error(r.m)) : f.ok(); }
+      if (attente && r && r.c >= attente.c) { const f = attente; attente = null; clearTimeout(f.minuteur); r.m ? f.ko(Object.assign(new Error(String(r.m.k)), { k: String(r.m.k), p: r.m.p })) : f.ok(); }
       change();
     }
     function recevoir(evt, m) {
