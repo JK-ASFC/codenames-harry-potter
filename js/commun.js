@@ -11,7 +11,7 @@
   const NOMS = { r: "rouge", b: "bleu", n: "Moldu", x: "carte noire" };
   const COUPES = { Chocogrenouille: "Choco\u00adgrenouille", Impardonnable: "Impar\u00addonnable", Expelliarmus: "Expelli\u00adarmus", Sectumsempra: "Sectum\u00adsempra" };
   const couper = (m) => m.split(" ").map((x) => COUPES[x] || x).join(" ");
-  const longueur = (m) => Math.max(6, ...couper(m).split(/[ \u00ad-]/).map((x) => x.length));
+  const longueur = (m) => Math.min(15, Math.max(6, ...couper(m).split(/[ \u00ad-]/).map((x) => x.length)));
   const el = (balise, props, ...enfants) => {
     const n = document.createElement(balise);
     Object.entries(props || {}).forEach(([k, v]) => {
@@ -35,6 +35,42 @@
     if (o.qui) b.append(el("span", { class: "qui" }, o.qui));
     return b;
   }
+  /* Mots personnels, gardés dans ce navigateur :
+     ajouts = [{ mot, fan }], modifs = { "mot d'origine": { mot, fan } ou null s'il est retiré } */
+  const lire = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const plat = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/’/g, "'");
+  const nettoyer = (s) => String(s == null ? "" : s).normalize("NFC").replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff<>*]/g, " ").replace(/\s+/g, " ").trim();
+  const valable = (m) => m.length > 0 && m.length <= 24 && /[\p{L}\p{N}]/u.test(m);
+  const BASE = window.CN_MOTS || [];
+  // Relit une liste personnelle (navigateur ou fichier) sans jamais lui faire confiance
+  function verifier(p) {
+    const r = { ajouts: [], modifs: {} };
+    if (!p || typeof p !== "object") return r;
+    const un = (x) => { const mot = x && typeof x === "object" ? nettoyer(x.mot) : ""; return valable(mot) ? { mot, fan: !!x.fan } : undefined; };
+    const m = p.modifs && typeof p.modifs === "object" ? p.modifs : {};
+    BASE.forEach((b) => { if (!Object.hasOwn(m, b.mot)) return; const v = m[b.mot] === null ? null : un(m[b.mot]); if (v !== undefined) r.modifs[b.mot] = v; });
+    (Array.isArray(p.ajouts) ? p.ajouts : []).slice(0, 1000).forEach((x) => { const v = un(x); if (v) r.ajouts.push(v); });
+    return r;
+  }
+  function composer(p) {
+    const vus = new Set(), l = [];
+    const mettre = (x) => { const k = plat(x.mot); if (!vus.has(k)) { vus.add(k); l.push(x); } };
+    p.ajouts.forEach((x) => mettre({ ...x, famille: "Mes mots", ajout: true }));
+    BASE.forEach((b) => { const m = Object.hasOwn(p.modifs, b.mot) ? p.modifs[b.mot] : b; if (m) mettre({ mot: m.mot, fan: m.fan, famille: b.famille, origine: b.mot }); });
+    return l;
+  }
+  let perso = verifier(lire("cnhp.perso", null));
+  window.CN_MOTS = composer(perso);
+  // Enregistre si la liste reste jouable ; renvoie la raison sinon
+  function enregistrer(p) {
+    p = verifier(p); const l = composer(p);
+    if (l.filter((m) => !m.fan).length < 25) return "Il faut garder au moins 25 mots « pour tous ».";
+    if (!garder("cnhp.perso", p)) return "Ce navigateur refuse d'enregistrer. Quitte la navigation privée puis réessaie.";
+    perso = p; window.CN_MOTS = l; return null;
+  }
+  // changement fait dans un autre onglet
+  window.addEventListener("storage", (e) => { if (e.key === "cnhp.perso") { perso = verifier(lire("cnhp.perso", null)); window.CN_MOTS = composer(perso); } });
   // Tire 25 mots en évitant ceux des dernières parties de cet appareil
   function tirer(fans, n = 25) {
     const tous = window.CN_MOTS.filter((m) => fans || !m.fan).map((m) => m.mot);
@@ -45,7 +81,5 @@
     try { localStorage.setItem("cnhp.vus", JSON.stringify(vus.concat(t))); } catch (e) { /* rien */ }
     return t;
   }
-  const lire = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
-  const garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* rien */ } };
-  window.CN_UI = { dessin, NOMS, el, carte, couper, longueur, tirer, lire, garder };
+  window.CN_UI = { dessin, NOMS, el, carte, couper, longueur, tirer, lire, garder, plat, nettoyer, valable, enregistrer, BASE, mesMots: () => JSON.parse(JSON.stringify(perso)) };
 })();

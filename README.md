@@ -10,7 +10,9 @@ Les règles (`regles.html`) suivent celles du jeu d'origine : [règles en franç
 
 ## Ajouter des mots
 
-Tout est dans `js/mots.js`, famille par famille. Un `*` après un mot le réserve aux « grands fans ».
+Sur le site, la page `mots.html` permet d'ajouter, de modifier ou de retirer des mots. Ces changements restent dans le navigateur ; un fichier permet de les porter sur un autre appareil.
+
+Pour changer la liste de tout le monde : tout est dans `js/mots.js`, famille par famille. Un `*` après un mot le réserve aux « grands fans ».
 
 ## Partie en ligne
 
@@ -32,6 +34,7 @@ Aucune base de données : la partie vit dans la page de l'appareil qui l'a cré�
 ```bash
 node test/regles.mjs     # règles, mots et cartes clés
 node test/partie.js      # partie complète, un PC et quatre téléphones (Playwright)
+node test/mes-mots.js    # ajouter, modifier, retirer et partager des mots
 ```
 
 Polices : IM Fell English et Alegreya Sans (licence OFL, dans `fonts/`).
