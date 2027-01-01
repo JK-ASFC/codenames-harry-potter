@@ -1,24 +1,8 @@
 // Partie complète entre un PC et quatre téléphones, avec un relais simulé. node test/partie.js [dossier des captures]
 // REEL=1 : passe par le vrai relais (rien n'y est enregistré).
-const { chromium, devices } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), assert = require("assert");
-const racine = path.join(__dirname, ".."), shots = process.argv[2];
-const types = { html: "text/html", js: "text/javascript", css: "text/css", svg: "image/svg+xml", woff2: "font/woff2" };
-const srv = http.createServer((q, r) => { const f = path.join(racine, decodeURIComponent(q.url.split("?")[0]).replace(/\/$/, "/index.html")); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { "Content-Type": types[f.split(".").pop()] || "text/plain" }); r.end(d); }); });
-const ecoutes = new Set(), trafic = [];
-function relais(ws) { // imite Supabase Realtime : arrivée, présence et diffusion
-  const c = { ws, topics: {} }; ecoutes.add(c);
-  const a = (x, topic, event, payload, ref) => x.ws.send(JSON.stringify({ topic, event, payload, ref }));
-  const present = (topic) => { const l = {}; ecoutes.forEach((x) => { const k = x.topics[topic]; if (k) (l[k] = l[k] || { metas: [] }).metas.push({ phx_ref: "1" }); }); ecoutes.forEach((x) => x.topics[topic] && a(x, topic, "presence_state", l)); };
-  ws.onMessage((t) => { const m = JSON.parse(t);
-    if (m.event === "phx_join") { c.topics[m.topic] = m.payload.config.presence.key; a(c, m.topic, "phx_reply", { status: "ok" }, m.ref); }
-    else if (m.event === "presence") present(m.topic);
-    else if (m.event === "broadcast") { trafic.push(t); ecoutes.forEach((x) => x !== c && x.topics[m.topic] && a(x, m.topic, "broadcast", m.payload)); } });
-  ws.onClose(() => { ecoutes.delete(c); Object.keys(c.topics).forEach(present); });
-}
+const { devices } = require("playwright"), path = require("path"), assert = require("assert"), shots = process.argv[2];
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok)); const base = `http://localhost:${srv.address().port}/`;
-  const nav = await chromium.launch(process.env.REEL && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: "localhost" } } : {}), fautes = [];
-  const ouvrir = async (o, url) => { const ctx = await nav.newContext(o); if (!process.env.REEL) await ctx.routeWebSocket(/realtime/, relais); const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => fautes.push(String(e))); p.on("console", (m) => m.type() === "error" && fautes.push(m.text())); await p.goto(url); return p; };
+  const { base, ouvrir, fautes, trafic, fin } = await require("./outils.js").demarrer();
   const photo = (p, n) => shots && p.screenshot({ path: path.join(shots, n + ".png") });
   try {
     const pc = await ouvrir({ viewport: { width: 1440, height: 900 } }, base + "enligne.html");
@@ -51,7 +35,7 @@ function relais(ws) { // imite Supabase Realtime : arrivée, présence et diffus
     // le PC se recharge en pleine partie, un téléphone aussi
     await pc.reload(); await pc.waitForFunction(() => document.querySelectorAll(".carte.vue").length === 2);
     await D.reload(); await D.waitForFunction(() => document.querySelectorAll(".carte.vue").length === 2);
-    await indice(G2, "Abracadabra", 1); await G.getByRole("button", { name: "Refuser cet indice" }).click(); await G.getByRole("button", { name: "Oui" }).click();
+    await indice(G2, "Abracadabra", 1); await G.getByRole("button", { name: "Refuser cet indice" }).click(); await G.getByRole("button", { name: "Oui", exact: true }).click();
     await G.getByText("indice adverse est refusé").waitFor();
     await indice(G, "Zigzag", "∞"); await D.getByText("Zigzag").first().waitFor();
     await pc.waitForTimeout(700); await photo(pc, "jeu-pc");
@@ -69,5 +53,5 @@ function relais(ws) { // imite Supabase Realtime : arrivée, présence et diffus
     }
     assert.deepEqual(fautes, []);
     console.log("Partie complète : tout est bon.");
-  } catch (e) { console.error(e, fautes); process.exitCode = 1; } finally { await nav.close(); srv.close(); }
+  } catch (e) { console.error(e, fautes); process.exitCode = 1; } finally { await fin(); }
 })();

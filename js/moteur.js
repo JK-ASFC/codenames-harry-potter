@@ -5,7 +5,9 @@
   const C = racine.CN_CLE;
   const ILLIMITE = -1;
   const autre = (q) => (q === "r" ? "b" : "r");
-  const non = (m) => { throw new Error(m); };
+  // message en français + clé et valeurs, pour que chaque appareil l'affiche dans sa langue
+  const remplir = (k, p) => k.replace(/\{(\w+)\}/g, (_, x) => (p || {})[x]);
+  const non = (k, p) => { if (k.k) ({ k, p } = k); throw Object.assign(new Error(remplir(k, p)), { k, p }); };
   const propre = (s, n) => String(s == null ? "" : s).normalize("NFC")
     .replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
   const plat = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/’/g, "'");
@@ -22,13 +24,13 @@
 
   // null si l'indice est permis, sinon la raison du refus
   function refusIndice(e, texte) {
-    if (!texte) return "Écris un indice.";
-    if (!/^[\p{L}\p{N}]+([-'’][\p{L}\p{N}]+)*$/u.test(texte)) return "L'indice doit être un seul mot.";
+    if (!texte) return { k: "Écris un indice." };
+    if (!/^[\p{L}\p{N}]+([-'’][\p{L}\p{N}]+)*$/u.test(texte)) return { k: "L'indice doit être un seul mot." };
     const p = plat(texte);
     for (let i = 0; i < 25; i++) {
       if (e.reveles[i]) continue;
       if ([plat(e.mots[i]), ...morceaux(e.mots[i])].some((m) => m === p || m + "s" === p || m + "x" === p || m === p + "s" || m === p + "x"))
-        return `« ${e.mots[i]} » est encore sur la table : choisis un autre mot.`;
+        return { k: "« {mot} » est encore sur la table : choisis un autre mot.", p: { mot: e.mots[i] } };
     }
     return null;
   }
@@ -58,9 +60,8 @@
 
   function verifierDepart(e) {
     for (const q of e.mode === "duo" ? ["r"] : ["r", "b"]) {
-      const nom = q === "r" ? "rouge" : "bleue";
-      if (!e.joueurs.some((j) => j.equipe === q && j.role === "gardien")) return `Il manque un Gardien du Secret dans l'équipe ${nom}.`;
-      if (!e.joueurs.some((j) => j.equipe === q && j.role === "devineur")) return `Il manque quelqu'un pour deviner dans l'équipe ${nom}.`;
+      if (!e.joueurs.some((j) => j.equipe === q && j.role === "gardien")) return q === "r" ? "Il manque un Gardien du Secret dans l'équipe rouge." : "Il manque un Gardien du Secret dans l'équipe bleue.";
+      if (!e.joueurs.some((j) => j.equipe === q && j.role === "devineur")) return q === "r" ? "Il manque quelqu'un pour deviner dans l'équipe rouge." : "Il manque quelqu'un pour deviner dans l'équipe bleue.";
     }
     return null;
   }

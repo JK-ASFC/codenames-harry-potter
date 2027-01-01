@@ -10,6 +10,7 @@
 <meta name="description" content="Ajoute, modifie ou retire des mots du jeu.">
 <meta property="og:title" content="Mes mots · Mots de Sorciers"><meta property="og:description" content="Ajoute, modifie ou retire des mots du jeu.">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
+<script src="js/langue.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/mots.js" defer></script>
 <script src="js/commun.js" defer></script>
@@ -21,6 +22,7 @@
 <main class="page">
 <h1>Mes mots</h1>
 <p>Ajoute des mots, ou touche un mot de la liste pour le modifier ou le retirer. Tes changements restent sur cet appareil : fais-les sur celui qui crée la partie ou qui imprime les cartes.</p>
+<h3>Langue des mots</h3><div class="choix" id="langue-mots" style="margin-bottom:1rem"></div>
 <p class="erreur" id="erreur" role="alert" hidden></p>
 <form id="f-ajout" class="bloc"><label for="nouveaux">Nouveaux mots, un par ligne ou séparés par des virgules</label><textarea id="nouveaux" rows="3" autocomplete="off"></textarea>
 <div class="rangee" style="margin-top:.7rem"><button>Ajouter</button><label class="case"><input type="checkbox" id="fan-ajout"> Pour grands fans seulement</label></div></form>

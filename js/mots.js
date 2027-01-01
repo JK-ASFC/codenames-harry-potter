@@ -43,10 +43,47 @@
       Courage, Secret, Lune, Étoile, Rêve, Souvenir, Magie noire, Sang, Glace, Nuit, Halloween, Mystère, Bataille, Chanson, Ombre, Larme,
       Mariage, Procès, Évasion, Langue-de-Plomb*`
   };
-  const MOTS = [];
-  Object.entries(LISTE).forEach(([famille, texte]) => texte.split(",").forEach((m) => {
-    const mot = m.replace(/\s+/g, " ").trim();
-    if (mot) MOTS.push({ mot: mot.replace("*", ""), fan: mot.endsWith("*"), famille });
-  }));
-  racine.CN_MOTS = MOTS;
+  // Liste anglaise, avec les noms de l'édition britannique
+  const ENGLISH = {
+    "Personnages": `Harry, Hermione, Ron, Dumbledore, Hagrid, Snape, McGonagall, Voldemort, Draco, Sirius, Lupin, Ginny, Neville, Luna,
+      Fred, George, Percy, Bill, Charlie, Molly, Arthur, Dobby, Kreacher, Winky*, Bellatrix, Lucius, Narcissa*, Wormtail, James, Lily,
+      Dudley, Petunia, Vernon, Aunt Marge, Umbridge, Lockhart, Quirrell, Moody, Slughorn, Trelawney, Flitwick, Sprout, Madam Hooch,
+      Grubbly-Plank*, Filch, Mrs Norris, Madam Pomfrey, Madam Pince*, Cedric, Cho Chang, Krum, Fleur, Madame Maxime, Karkaroff, Crabbe, Goyle,
+      Pansy*, Seamus, Lavender, Parvati, Oliver Wood, Lee Jordan*, Tonks, Kingsley*, Fudge, Scrimgeour*, Crouch, Rita Skeeter, Ollivander,
+      Tom Riddle, Grindelwald, Flamel, Moaning Myrtle, Nearly Headless Nick, Bloody Baron, Grey Lady, Fat Friar*, Peeves, Hedwig, Buckbeak,
+      Scabbers, Crookshanks, Fawkes, Nagini, Fluffy, Aragog, Norbert, Fang, Pigwidgeon*, Errol*, Firenze*, Griphook, Grawp*, Greyback,
+      Dolohov*, Regulus*, Aberforth*, Ariana*, Bathilda*, Xenophilius*, Stan Shunpike*, Binns*, Godric, Salazar, Helga*, Rowena*, Merlin,
+      Katie Bell*, Zabini*, Mundungus*, Gaunt*`,
+    "Créatures": `Dragon, Basilisk, Hippogriff, Phoenix, Centaur, Unicorn, Troll, Giant, Goblin, Elf, Werewolf, Vampire, Ghost, Boggart,
+      Dementor, Thestral, Acromantula*, Spider, Snake, Owl, Bat, Toad, Rat, Cat, Stag, Dog, Sphinx, Mermaid, Grindylow*, Bowtruckle*,
+      Niffler, Skrewt*, Pixie, Gnome, Mandrake, Veela*, Animagus, Inferius*, Flobberworm*, Pygmy Puff*, Kneazle*, Horntail*, Ghoul,
+      Giant Squid, Lion, Eagle, Badger, Raven, Ferret, Peacock, Nargle*, Wrackspurt*`,
+    "Sortilèges": `Accio, Lumos, Expelliarmus, Stupefy, Alohomora, Avada Kedavra, Wingardium Leviosa, Crucio, Imperio, Sectumsempra,
+      Riddikulus, Obliviate, Reparo, Protego, Nox*, Petrificus Totalus, Levicorpus*, Muffliato*, Patronus, Charm, Jinx, Curse, Unforgivable,
+      Shield, Levitation, Duel, Spark, Apparate, Transfiguration, Occlumency, Legilimency*, Parseltongue, Unbreakable Vow, Fidelius*`,
+    "Potions et gourmandises": `Polyjuice, Felix Felicis, Veritaserum, Amortentia*, Love Potion, Wolfsbane*, Skele-Gro*, Cauldron, Vial,
+      Bezoar, Antidote, Poison, Elixir, Root, Butterbeer, Chocolate Frog, Pumpkin Juice, Mead, Sweet, Sherbet Lemon, Every Flavour Bean,
+      Feast, Cake, Canary Cream*, Dittany*, Gillyweed, Aconite*, Devil's Snare, Whomping Willow, Mimbulus*`,
+    "Objets": `Wand, Broomstick, Sorting Hat, Cloak, Marauder's Map, Philosopher's Stone, Time-Turner, Horcrux, Hallow, Golden Snitch,
+      Bludger, Quaffle, Club, Nimbus 2000, Firebolt, Pensieve, Mirror of Erised, Goblet of Fire, Sword, Locket, Diadem, Ring, Diary, Portkey,
+      Remembrall, Howler, Deluminator, Sneakoscope*, Foe-Glass*, Floo Powder, Ford Anglia, Knight Bus, Hogwarts Express, Spellbook, Parchment,
+      Quill, Ink, Robe, Pointed Hat, Tie, Scarf, Jumper, Glasses, Scar, Sock, Trunk, Cage, Key, Chessboard, Crystal Ball, Teacup, Galleon,
+      Sickle, Knut*, Motorbike, Hourglass, Candle, Telescope, Dungbomb*, Firework, Extendable Ear, Quick-Quotes Quill*, Book, Letter, Clock,
+      Portrait, Armour, Lantern, Hand of Glory*, Vanishing Cabinet, Tent, Bathtub, Golden Egg, Tooth, Skull, Statue, Tapestry, Mask`,
+    "Lieux": `Hogwarts, Hogsmeade, Diagon Alley, Knockturn Alley, Gringotts, Azkaban, Beauxbatons, Durmstrang, Forbidden Forest, Great Hall,
+      Room of Requirement, Chamber of Secrets, Shrieking Shack, The Burrow, Privet Drive, Cupboard, Grimmauld Place, Godric's Hollow,
+      Platform 9 ¾, London, Ministry, St Mungo's*, Leaky Cauldron, Three Broomsticks, Hog's Head*, Honeydukes, Zonko's*, Flourish and Blotts*,
+      Dungeon, Greenhouse, Owlery, Library, Restricted Section, Hospital Wing, Toilet, Kitchen, Dormitory, Staircase, Corridor, Lake, Bridge,
+      Tunnel, Graveyard, Manor, Station, Stadium, Vault, Nurmengard*, Little Hangleton*, Cave, Secret Passage`,
+    "École et Quidditch": `Gryffindor, Slytherin, Ravenclaw, Hufflepuff, Quidditch, Seeker, Chaser, Keeper, Beater, Prefect, Headmaster,
+      Professor, Student, Exam, Detention, Homework, NEWT*, Divination, Herbology, Arithmancy*, Rune, Astronomy, Trophy, Yule Ball,
+      Tournament, Champion, Maze, Holidays, Caretaker, Captain, Team`,
+    "Monde magique": `Wizard, Muggle, Squib, Pure-blood, Auror, Death Eater, Order of the Phoenix, Dark Mark, Wizengamot*, Prophecy,
+      Chosen One, Survivor, Daily Prophet, The Quibbler*, Heir, Orphan, Godfather, Twin, Traitor, Spy, Prisoner, Prince, Death, Soul, Love,
+      Courage, Secret, Moon, Star, Dream, Memory, Dark Magic, Blood, Ice, Night, Halloween, Mystery, Battle, Song, Shadow, Tear, Wedding,
+      Trial, Escape, Unspeakable*`
+  };
+  const lister = (listes) => Object.entries(listes).flatMap(([famille, texte]) => texte.split(",").map((m) => m.replace(/\s+/g, " ").trim()).filter(Boolean)
+    .map((m) => ({ mot: m.replace("*", ""), fan: m.endsWith("*"), famille })));
+  racine.CN_LISTES = { fr: lister(LISTE), en: lister(ENGLISH) };
 })(typeof window === "undefined" ? globalThis : window);

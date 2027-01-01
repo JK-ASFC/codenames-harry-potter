@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
 import "../js/mots.js"; import "../js/cle.js"; import "../js/moteur.js";
+import fs from "node:fs";
+const CN_MOTS = CN_LISTES.fr;
 const M = CN_MOTEUR, C = CN_CLE;
 const non = (f, r) => assert.throws(f, r);
 const compte = (k) => ["r", "b", "n", "x"].map((c) => k.filter((x) => x === c).length).join();
 
 // liste de mots
-const plats = CN_MOTS.map((m) => M.plat(m.mot));
-assert.equal(new Set(plats).size, plats.length); assert.ok(CN_MOTS.filter((m) => !m.fan).length >= 300);
-assert.ok(CN_MOTS.every((m) => m.mot.length <= 24));
+for (const l of Object.values(CN_LISTES)) {
+  const plats = l.map((m) => M.plat(m.mot)); assert.deepEqual(plats.filter((x, i) => plats.indexOf(x) !== i), []);
+  assert.ok(l.filter((m) => !m.fan).length >= 300); assert.ok(l.every((m) => m.mot.length <= 24));
+}
+assert.equal(CN_LISTES.en.length, CN_LISTES.fr.length);
+// chaque texte du code a sa traduction
+const lireJs = (f) => fs.readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), dico = lireJs("langue.js");
+for (const f of fs.readdirSync(new URL("../js/", import.meta.url))) for (const m of lireJs(f).matchAll(/(?:\bT\(|\bnon\(|\bk: )"((?:[^"\\]|\\.)+)"/g)) if (f !== "langue.js") assert.ok(dico.includes(`"${m[1]}": "`), f + " : " + m[1]);
 // cartes clés
 const vues = new Set();
 for (let n = 1; n <= 9999; n++) { const k = C.parNumero(n); assert.equal(compte(k.couleurs), k.premiere === "r" ? "9,8,7,1" : "8,9,7,1"); vues.add(k.couleurs.join("")); }
@@ -56,4 +63,4 @@ e = partie("duo"); assert.equal(e.tour, "r");
 for (let k = 0; k < 7; k++) { ind(e, "r", -1); rev(e, "r", "n"); assert.equal(e.phase, "adversaire"); M.agir(e, "rg", { t: "couvrir", i: idx(e, "b") }); assert.equal(e.phase, "indice"); }
 ind(e, "r", -1); for (let k = 0; k < 9; k++) rev(e, "r", "r"); assert.equal(e.gagnant, "r"); assert.equal(M.vue(e).restes.b, 1);
 non(() => M.agir(partie(), "x", { t: "entrer", nom: "RG" }), /déjà pris/);
-console.log("Règles : tout est bon,", CN_MOTS.length, "mots.");
+console.log("Règles : tout est bon,", CN_LISTES.fr.length, "mots par langue.");
