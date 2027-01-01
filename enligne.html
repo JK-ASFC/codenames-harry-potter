@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://dmcqeivddhosfzuttgzb.supabase.co wss://dmcqeivddhosfzuttgzb.supabase.co">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e211b">
+<title>Jouer en ligne · Mots de Sorciers</title>
+<meta name="description" content="Rejoins la partie avec ton téléphone.">
+<meta property="og:title" content="Jouer en ligne · Mots de Sorciers"><meta property="og:description" content="Rejoins la partie avec ton téléphone.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js" defer></script>
+<script src="js/mots.js" defer></script>
+<script src="js/cle.js" defer></script>
+<script src="js/moteur.js" defer></script>
+<script src="js/commun.js" defer></script>
+<script src="js/qr.js" defer></script>
+<script src="js/reseau.js" defer></script>
+<script src="js/salon.js" defer></script>
+<script src="js/enligne.js" defer></script>
+</head>
+<body>
+<nav class="barre"><a class="marque" href="./">Mots de Sorciers</a><a href="enligne.html">En ligne</a><a href="table.html">Sur la table</a><a href="imprimer.html">Imprimer</a><a href="regles.html">Règles</a></nav>
+<main class="page">
+<p class="erreur" id="erreur" role="alert" hidden></p>
+<p class="erreur" id="panne" role="status" hidden></p>
+<section id="entree">
+<h1 id="titre-entree">Jouer en ligne</h1>
+<div class="deux">
+<div class="bloc" id="bloc-creer"><h2>Créer une partie</h2>
+<p>Le mieux : depuis un PC ou une télé, qui montre le plateau à tous. Cette page doit rester ouverte pendant la partie.</p>
+<button type="button" id="creer-ecran">Créer sur cet écran</button>
+<form id="f-creer" style="margin-top:1.4rem"><label for="nom">Sans PC : ton prénom</label><div class="rangee" style="flex-wrap:nowrap"><input id="nom" maxlength="16" autocomplete="given-name"><button class="sobre">Créer et jouer</button></div></form></div>
+<div class="bloc"><h2>Rejoindre</h2>
+<form id="f-rejoindre"><div id="bloc-code"><label for="code">Code de la partie</label><input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em;margin-bottom:.8rem"></div>
+<label for="nom2">Ton prénom</label><input id="nom2" maxlength="16" autocomplete="given-name" style="margin-bottom:.8rem">
+<div class="rangee"><button>Rejoindre</button><button type="button" class="sobre" id="regarder">Afficher le plateau seulement</button></div></form>
+<p class="doux" id="attente" role="status" style="margin:.8rem 0 0" hidden>Recherche de la partie…</p></div>
+</div>
+</section>
+<div id="salle" hidden>
+<section id="salon" hidden>
+<div class="deux" style="align-items:center;margin-bottom:1rem">
+<div><p style="margin:0">Code de la partie</p><div class="code" id="le-code"></div><p>Scanne le QR code avec l'appareil photo du téléphone, ou tape le code sur le site.</p><button type="button" class="sobre petit" id="partager">Envoyer le lien</button></div>
+<div class="qr" id="qr"></div></div>
+<div class="deux" id="equipes"></div>
+<p id="sans" class="doux" style="margin:.8rem 0 0"></p>
+<p id="manque" role="status" style="margin:.4rem 0 1rem;font-weight:800"></p>
+<div class="bloc" id="reglages" hidden><div class="deux" style="margin-bottom:1rem">
+<div><h3>Façon de jouer</h3><div class="choix" id="r-mode"></div></div>
+<div><h3>Mots</h3><div class="choix" id="r-mots"></div></div>
+<div><h3>Chrono par tour</h3><div class="choix" id="r-chrono"></div></div></div>
+<p id="triche" class="doux">Cet appareil tient la partie, donc il connaît les couleurs, même s'il ne te les montre pas. Pour une partie sans soupçon, crée-la depuis un PC ou prends le rôle de Gardien du Secret.</p>
+<button type="button" id="lancer">Lancer la partie</button></div>
+</section>
+<section id="jeu" hidden>
+<div class="score" id="score"></div>
+<div class="fin" id="fin" hidden></div>
+<div class="indice" id="indice" aria-live="polite"></div>
+<ul class="plateau" id="plateau"></ul>
+<div class="bloc" id="zone" style="margin-top:.9rem">
+<form id="f-indice" class="formulaire" hidden><div><label for="mot-indice">Ton indice, un seul mot</label><input id="mot-indice" maxlength="30" autocomplete="off"></div>
+<div><label id="l-nb">Pour combien de mots ?</label><div class="nombres" id="nombres" role="group" aria-labelledby="l-nb"></div></div><button>Donner l'indice</button>
+<p id="proche" class="erreur" style="grid-column:1/-1;margin:0" role="alert" hidden></p></form>
+<div id="actions"></div></div>
+<div class="deux"><div class="bloc"><h3>Déroulé</h3><ul class="journal" id="journal"></ul></div><div class="bloc"><h3>Équipes</h3><ul class="gens" id="presents"></ul></div></div>
+</section>
+<details class="bloc" id="gestion" hidden><summary>Gérer la partie</summary><ul class="gens" id="gens" style="margin-top:.8rem"></ul><div class="rangee" id="abandon"></div></details>
+</div>
+</main>
+<footer><p>Jeu de fans gratuit, sans lien avec les ayants droit de Harry Potter ni avec l'éditeur de Codenames. Textes et dessins originaux.</p></footer>
+</body>
+</html>

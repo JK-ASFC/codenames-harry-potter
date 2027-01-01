@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e211b">
+<title>Cartes à imprimer · Mots de Sorciers</title>
+<meta name="description" content="Cartes mots, cartes clés et jetons à découper.">
+<meta property="og:title" content="Cartes à imprimer · Mots de Sorciers"><meta property="og:description" content="Cartes mots, cartes clés et jetons à découper.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/imprimer.css">
+<script src="js/mots.js" defer></script>
+<script src="js/cle.js" defer></script>
+<script src="js/commun.js" defer></script>
+<script src="js/imprimer.js" defer></script>
+</head>
+<body>
+<nav class="barre"><a class="marque" href="./">Mots de Sorciers</a><a href="enligne.html">En ligne</a><a href="table.html">Sur la table</a><a href="imprimer.html">Imprimer</a><a href="regles.html">Règles</a></nav>
+<main>
+<div class="page ecran"><h1>Cartes à imprimer</h1>
+<p>Choisis ce que tu veux, puis imprime en A4, à 100 %, sans marge ajoutée. Un papier épais (200 g environ) tient mieux. Découpe sur les traits.</p>
+<div class="bloc"><h3>Cartes mots</h3><div class="choix" id="p-mots" style="margin-bottom:1rem"></div><h3>Le reste de la boîte</h3><div class="choix" id="p-reste" style="margin-bottom:1rem"></div>
+<div class="rangee"><button type="button" id="imprimer">Imprimer</button><span id="total" role="status"></span></div></div>
+<p class="doux">Les cartes clés portent un numéro : il marche aussi sur la page « carte clé » du téléphone.</p></div>
+<div id="feuilles"></div>
+</main>
+<footer><p>Jeu de fans gratuit, sans lien avec les ayants droit de Harry Potter ni avec l'éditeur de Codenames. Textes et dessins originaux.</p></footer>
+</body>
+</html>
