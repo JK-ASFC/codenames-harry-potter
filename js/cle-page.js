@@ -9,7 +9,7 @@
     if (!/^\d{1,4}$/.test(n) || +n < 1) { $("err").textContent = T("Tape un numéro entre 1 et 9999."); $("err").hidden = false; return; }
     const k = window.CN_CLE.parNumero(n);
     $("err").hidden = true; $("num").value = k.numero;
-    $("titre").textContent = T(k.premiere === "r" ? "Carte n° {n} · les Rouges commencent" : "Carte n° {n} · les Bleus commencent", { n: k.numero });
+    $("titre").textContent = T(k.premiere === "r" ? "Carte n° {n} · les Rouges commencent" : "Carte n° {n} · les Verts commencent", { n: k.numero });
     $("grille").replaceChildren(grille(k));
     $("choisir").hidden = true; $("carte").hidden = false;
   }

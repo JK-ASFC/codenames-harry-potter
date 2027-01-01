@@ -60,8 +60,8 @@
 
   function verifierDepart(e) {
     for (const q of e.mode === "duo" ? ["r"] : ["r", "b"]) {
-      if (!e.joueurs.some((j) => j.equipe === q && j.role === "gardien")) return q === "r" ? "Il manque un Gardien du Secret dans l'équipe rouge." : "Il manque un Gardien du Secret dans l'équipe bleue.";
-      if (!e.joueurs.some((j) => j.equipe === q && j.role === "devineur")) return q === "r" ? "Il manque quelqu'un pour deviner dans l'équipe rouge." : "Il manque quelqu'un pour deviner dans l'équipe bleue.";
+      if (!e.joueurs.some((j) => j.equipe === q && j.role === "gardien")) return q === "r" ? "Il manque un Gardien du Secret dans l'équipe rouge." : "Il manque un Gardien du Secret dans l'équipe verte.";
+      if (!e.joueurs.some((j) => j.equipe === q && j.role === "devineur")) return q === "r" ? "Il manque quelqu'un pour deviner dans l'équipe rouge." : "Il manque quelqu'un pour deviner dans l'équipe verte.";
     }
     return null;
   }
@@ -165,7 +165,7 @@
         if (!bonus && !rival) non("Tu ne peux pas couvrir de carte maintenant.");
         carte();
         const q = bonus ? e.tour : "b";
-        if (e.cle[i] !== q) non(bonus ? "Choisis un mot de ton équipe." : "Choisis un mot bleu.");
+        if (e.cle[i] !== q) non(bonus ? "Choisis un mot de ton équipe." : "Choisis un mot vert.");
         e.reveles[i] = true; e.penalite = false;
         note(e, { t: "couvre", e: q, n: j.nom, x: e.mots[i], c: q });
         if (!complet(e) && rival) phase(e, "indice", t);

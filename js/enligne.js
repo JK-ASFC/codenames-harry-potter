@@ -4,7 +4,7 @@
   const { el, carte, NOMS, tirer, lire, garder, choix, choixLangue, langueMots } = window.CN_UI, M = window.CN_MOTEUR;
   const $ = (id) => document.getElementById(id);
   const P = new URLSearchParams(location.search);
-  const EQ = { r: T("Rouges"), b: T("Bleus") };
+  const EQ = { r: T("Rouges"), b: T("Verts") };
   const magie = window.CN_MAGIE;
   let donnees = 0, indiceVu = null, ecritDepuis = 0, dernierDessin = "", retournees = {}, S = null, ecran = false, visee = null, nombre = null, occupe = false, erreur = "", avant = null, minuteurErreur, grandsFans = lire("cnhp.fans", false), confirme = null;
 
@@ -98,7 +98,7 @@
       const membres = v.joueurs.filter((x) => x.equipe === q), g = membres.find((x) => x.role === "gardien");
       const nom = (x) => el("li", { class: absent(x) && "absent" }, x.nom);
       const place = (role, texte) => j && !(j.equipe === q && j.role === role) && bouton(texte, () => faire({ t: "placer", equipe: q, role }), "petit");
-      return el("section", { class: "place " + q }, el("h2", {}, T(q === "r" ? "Équipe rouge" : "Équipe bleue")),
+      return el("section", { class: "place " + q }, el("h2", {}, T(q === "r" ? "Équipe rouge" : "Équipe verte")),
         el("h3", {}, T("Gardien du Secret")), g ? el("ul", {}, nom(g)) : place("gardien", T("Je donne les indices")) || el("p", {}, T("Place libre")),
         el("h3", { style: "margin-top:.8rem" }, T("Chercheurs")), el("ul", {}, membres.filter((x) => x.role === "devineur").map(nom)), place("devineur", T("Je devine")));
     }));
@@ -156,10 +156,10 @@
     if (fini) {
       const q = v.gagnant, duo = v.mode === "duo";
       $("fin").className = "fin " + q;
-      const titre = duo ? (q === "r" ? T("Gagné !") : T("Perdu…")) : (q === "r" ? T("Les Rouges gagnent !") : T("Les Bleus gagnent !"));
+      const titre = duo ? (q === "r" ? T("Gagné !") : T("Perdu…")) : (q === "r" ? T("Les Rouges gagnent !") : T("Les Verts gagnent !"));
       const texte = v.raison === "noire" ? (duo ? T("Vous avez retourné la carte noire.") : T("L'autre équipe a retourné la carte noire."))
-        : duo ? (q === "r" ? T("Score : {n}, le nombre de mots bleus encore cachés.", { n: v.restes.b }) : T("Tous les mots bleus ont été découverts.")) : T("Tous leurs mots sont trouvés.");
-      $("fin").replaceChildren(el("h2", {}, titre), el("p", {}, texte + (duo ? "" : " " + T("Victoires : Rouges {r}, Bleus {b}.", v.victoires))));
+        : duo ? (q === "r" ? T("Score : {n}, le nombre de mots verts encore cachés.", { n: v.restes.b }) : T("Tous les mots verts ont été découverts.")) : T("Tous leurs mots sont trouvés.");
+      $("fin").replaceChildren(el("h2", {}, titre), el("p", {}, texte + (duo ? "" : " " + T("Victoires : Rouges {r}, Verts {b}.", v.victoires))));
     }
     $("indice").hidden = fini;
     const cleIndice = v.indice && !fini ? [v.manche, v.journal.filter((l) => l.t === "indice").length, v.indice].join() : null, indiceNeuf = cleIndice && cleIndice !== indiceVu;
@@ -167,7 +167,7 @@
     indiceVu = cleIndice;
     $("indice").replaceChildren(...(v.indice ? [el("div", {}, el("span", { class: "mot-indice" + (Date.now() - ecritDepuis < 1000 ? " ecrit" : ""), style: `animation-delay:-${Date.now() - ecritDepuis}ms` }, v.indice), el("span", { class: "nb" }, v.nombre === M.ILLIMITE ? "∞" : String(v.nombre))),
       el("small", { class: "doux" }, v.max ? T(v.max - v.essais > 1 ? "Encore {n} cartes au plus" : "Encore {n} carte au plus", { n: v.max - v.essais }) : T("Autant de cartes que vous voulez"))]
-      : [el("p", { class: "doux", style: "margin:auto" }, v.phase === "adversaire" ? T("Au tour des Bleus, joués par le jeu : le Gardien du Secret couvre un mot bleu.") : T(v.tour === "r" ? "Le Gardien du Secret des Rouges cherche un indice…" : "Le Gardien du Secret des Bleus cherche un indice…"))]));
+      : [el("p", { class: "doux", style: "margin:auto" }, v.phase === "adversaire" ? T("Au tour des Verts, joués par le jeu : le Gardien du Secret couvre un mot vert.") : T(v.tour === "r" ? "Le Gardien du Secret des Rouges cherche un indice…" : "Le Gardien du Secret des Verts cherche un indice…"))]));
 
     if (indiceNeuf) magie.indice($("indice").querySelector(".mot-indice"));
 
@@ -183,12 +183,12 @@
         A.push(el("div", { class: "rangee" }, visee !== null && bouton(T("Retourner la carte"), () => { const i = visee; visee = null; faire({ t: "reveler", i, essais: v.essais, manche: v.manche }); }),
           v.essais > 0 && confirmer("stop", T("Finir le tour"), T("Passer la main ?"), () => faire({ t: "arreter" }))));
       } else if (rival || bonus) {
-        A.push(el("p", {}, bonus ? T("L'indice adverse est refusé : touche un de tes mots pour le couvrir gratuitement, ou donne directement ton indice.") : T("Touche le mot bleu que les Bleus trouvent ce tour-ci.")));
+        A.push(el("p", {}, bonus ? T("L'indice adverse est refusé : touche un de tes mots pour le couvrir gratuitement, ou donne directement ton indice.") : T("Touche le mot vert que les Verts trouvent ce tour-ci.")));
         if (visee !== null) A.push(bouton(T("Couvrir « {mot} »", { mot: v.mots[visee] }), () => { const i = visee; visee = null; faire({ t: "couvrir", i }); }));
       } else if (v.phase === "devine" && gardien && !aMoi) {
         A.push(el("div", { class: "rangee" }, confirmer("refus", T("Refuser cet indice"), T("L'indice ne respecte pas les règles ?"), () => faire({ t: "contester" }))));
       } else if (v.phase === "devine" && gardien) A.push(el("p", {}, T("Ton équipe réfléchit. Ne dis rien, ne montre rien !")));
-      else if (j && j.role === "spectateur" && j.vu !== v.manche) A.push(el("p", {}, T("La partie est lancée. Viens deviner avec :")), el("div", { class: "rangee" }, (v.mode === "duo" ? ["r"] : ["r", "b"]).map((q) => bouton(T(q === "r" ? "les Rouges" : "les Bleus"), () => faire({ t: "placer", equipe: q, role: "devineur" }), "p" + q))));
+      else if (j && j.role === "spectateur" && j.vu !== v.manche) A.push(el("p", {}, T("La partie est lancée. Viens deviner avec :")), el("div", { class: "rangee" }, (v.mode === "duo" ? ["r"] : ["r", "b"]).map((q) => bouton(T(q === "r" ? "les Rouges" : "les Verts"), () => faire({ t: "placer", equipe: q, role: "devineur" }), "p" + q))));
       else if (!donne) A.push(el("p", {}, v.phase === "indice" ? (aMoi ? T("Ton équipe attend son indice.") : T("C'est à l'autre équipe.")) : T("L'autre équipe réfléchit.")));
     }
     if (fini) A.push(S.maitre ? el("div", { class: "rangee" }, bouton(T("Rejouer"), lancer), bouton(T("Changer les équipes"), () => faire({ t: "salon" }), "sobre")) : el("p", {}, T("La prochaine partie se lance depuis l'appareil qui a créé celle-ci.")));
@@ -221,7 +221,7 @@
   };
   function temps() {
     const n = $("chrono"); if (!n || !S) return;
-    const v = S.vue, qui = v.phase === "adversaire" ? T("Tour des Bleus") : v.tour === "r" ? T("Aux Rouges") : T("Aux Bleus");
+    const v = S.vue, qui = v.phase === "adversaire" ? T("Tour des Verts") : v.tour === "r" ? T("Aux Rouges") : T("Aux Verts");
     const r = v.chrono && v.phase !== "adversaire" ? v.chrono - Math.floor((Date.now() - v.depuis) / 1000) : null;
     n.replaceChildren(qui, ...(r === null ? [] : [el("br"), r > 0 ? `${Math.floor(Math.min(r, v.chrono) / 60)}:${String(Math.min(r, v.chrono) % 60).padStart(2, "0")}` : T("Temps écoulé !")]));
   }

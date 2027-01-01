@@ -8,7 +8,7 @@ const { devices } = require("playwright"), path = require("path"), assert = requ
     const pc = await ouvrir({ viewport: { width: 1440, height: 900 } }, base + "enligne.html");
     await pc.click("#creer-ecran"); await pc.waitForSelector("#salon:not([hidden])");
     const lien = pc.url().replace("&ecran=1", ""), T = {};
-    for (const [n, q, r] of [["Ana", "rouge", "indices"], ["Bob", "rouge", "devine"], ["Cléo", "bleue", "indices"], ["Dan", "bleue", "devine"]]) {
+    for (const [n, q, r] of [["Ana", "rouge", "indices"], ["Bob", "rouge", "devine"], ["Cléo", "verte", "indices"], ["Dan", "verte", "devine"]]) {
       const p = T[n] = await ouvrir({ ...devices["iPhone 13"], defaultBrowserType: undefined }, lien);
       await p.fill("#nom2", n); await p.click("#f-rejoindre button:not([type])");
       await p.locator(".place." + (q === "rouge" ? "r" : "b")).getByRole("button", { name: r }).click();

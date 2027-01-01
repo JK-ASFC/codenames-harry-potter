@@ -46,13 +46,13 @@ dialog .pr{background:var(--r)}dialog .pb{background:var(--b)}dialog .pn{backgro
 .carte:not(:disabled):not(.vue):hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:inset 0 0 0 1px #8a6530,0 6px 0 #7a5526,0 0 22px #ffcf6eaa}
 .carte .mot{z-index:1}
 .carte.secret{box-shadow:inset 0 0 0 clamp(3px,4cqi,7px) var(--t),0 3px 0 #0009}.carte.secret::before{border:0}
-.carte.secret.cr{background:radial-gradient(#ffe6dc,#ffc4b8)}.carte.secret.cb{background:radial-gradient(#e6f2ff,#b8d8f8)}.carte.secret.cn{background:radial-gradient(#f4ecd9,#dccdab)}.carte.secret.cx{background:radial-gradient(#3e4a42,#151a17)}
+.carte.secret.cr{background:radial-gradient(#ffe6dc,#ffc4b8)}.carte.secret.cb{background:radial-gradient(#e2f7e6,#a9dcb9)}.carte.secret.cn{background:radial-gradient(#f4ecd9,#dccdab)}.carte.secret.cx{background:radial-gradient(#47405a,#15111f)}
 .carte.vue,.carte.vue.cn{box-shadow:inset 0 0 0 2px #0003,inset 0 0 22px #0006}.carte.vue::before{border-color:#fff5}
-.carte.vue.cr{background:radial-gradient(ellipse at 50% 70%,#e2492f,#9a1a18 75%)}.carte.vue.cb{background:radial-gradient(ellipse at 50% 70%,#3a86d0,#174a86 75%)}
-.carte.vue.cn{background:radial-gradient(#dccfb2,#b3a27d)}.carte.vue.cx{background:radial-gradient(ellipse at 50% 70%,#176b38,#050a07 72%)}.carte.vue.cx svg{color:#a6ffc3;filter:drop-shadow(0 0 8px #39ff7a)}
-.carte.vue.cr svg{color:#ffd57c;animation:flamme 1.6s ease-in-out infinite alternate}.carte.vue.cb svg{color:#dcefff;animation:plume 3.4s ease-in-out infinite alternate}
+.carte.vue.cr{background:radial-gradient(ellipse at 50% 70%,#e2492f,#9a1a18 75%)}.carte.vue.cb{background:radial-gradient(ellipse at 50% 70%,#2a9a58,#0c4a28 75%)}
+.carte.vue.cn{background:radial-gradient(#dccfb2,#b3a27d)}.carte.vue.cx{background:radial-gradient(ellipse at 50% 70%,#4b3a78,#08060f 72%)}.carte.vue.cx svg{color:#ece3ff;filter:drop-shadow(0 0 8px #a06bff)}
+.carte.vue.cr svg{color:#ffd57c;animation:flamme 1.6s ease-in-out infinite alternate}.carte.vue.cb svg{color:#dfe9e4;animation:ondule 3.4s ease-in-out infinite alternate}
 @keyframes flamme{from{transform:translateX(-50%) scale(1,.94) skewX(-3deg)}to{transform:translateX(-50%) scale(1.05,1.08) skewX(3deg)}}
-@keyframes plume{from{transform:translateX(-58%) rotate(-9deg)}to{transform:translateX(-42%) rotate(9deg)}}
+@keyframes ondule{from{transform:translateX(-58%) rotate(-9deg)}to{transform:translateX(-42%) rotate(9deg)}}
 .plateau li{perspective:700px}
 .carte.tourne{animation:tourne .75s cubic-bezier(.2,.7,.3,1.15)}
 @keyframes tourne{from{transform:rotateY(180deg) scale(.8);filter:brightness(2.600)}45%{transform:rotateY(70deg) scale(1.16);filter:brightness(1.800)}to{transform:none;filter:none}}
@@ -63,19 +63,19 @@ li.donne{animation:donne .6s cubic-bezier(.2,.8,.3,1.1) backwards}
 
 /* bannières des équipes */
 .eq{border-radius:0;padding:.5rem 1.700rem .5rem .9rem;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);opacity:.72}
-.eq.r{background:linear-gradient(#cf3a28,#8c1a17)}.eq.b{background:linear-gradient(#2f7ac4,#154680);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 50%);padding:.5rem .9rem .5rem 1.700rem}
+.eq.r{background:linear-gradient(#cf3a28,#8c1a17)}.eq.b{background:linear-gradient(#238a4c,#0c4827);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 50%);padding:.5rem .9rem .5rem 1.700rem}
 .eq.actif{box-shadow:none;animation:banniere 1.5s ease-in-out infinite alternate}.eq b{color:#ffe08a}
 @keyframes banniere{from{filter:brightness(1)}to{filter:brightness(1.32) saturate(1.15)}}
 .place{border:1px solid #e3b34c99;border-radius:4px 4px 22px 22px;box-shadow:inset 0 0 0 4px #0002,0 8px 24px #05051888}
-.place.r{background:linear-gradient(#a92a20,#5e1214)}.place.b{background:linear-gradient(#25639f,#102f57)}
+.place.r{background:linear-gradient(#a92a20,#5e1214)}.place.b{background:linear-gradient(#1d7340,#0a3319)}
 .indice .mot-indice{display:inline-block;font-family:Cinzel,Fell,serif;color:#ffe9a8;text-shadow:0 0 18px #ffc94d,0 2px 4px #000;line-height:1.25}
 .indice .ecrit{animation:ecrire 1s ease-out backwards}
 @keyframes ecrire{from{clip-path:inset(-30% 100% -30% -5%)}to{clip-path:inset(-30% -5% -30% -5%)}}
 .indice .nb{background:radial-gradient(circle at 35% 30%,#fff1b8,#e0a437 60%,#a8701a);box-shadow:0 0 16px #ffc94d99;margin-left:.6rem}
-.fin{border:2px solid #ffe08a;box-shadow:0 0 50px #ffc94d77;animation:surgir .6s ease-out}.fin.r{background:linear-gradient(#cf3a28,#8c1a17)}.fin.b{background:linear-gradient(#2f7ac4,#154680)}
+.fin{border:2px solid #ffe08a;box-shadow:0 0 50px #ffc94d77;animation:surgir .6s ease-out}.fin.r{background:linear-gradient(#cf3a28,#8c1a17)}.fin.b{background:linear-gradient(#238a4c,#0c4827)}
 .code{display:inline-block}.qr svg{border-radius:6px;box-shadow:0 0 0 4px #e3b34c,0 0 34px #ffc94d66}
 .cle{background:#15143c;box-shadow:0 0 40px #ffc94d44}
-.voile{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(circle,#39ff7a55,#04210fcc);animation:voile 1.3s ease-out forwards}@keyframes voile{to{opacity:0}}
+.voile{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(circle,#b58bff55,#0d0524d9);animation:voile 1.3s ease-out forwards}@keyframes voile{to{opacity:0}}
 .tremble{animation:tremble .5s linear}@keyframes tremble{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
 
 /* accueil : la nuit d'abord */

@@ -1,6 +1,6 @@
 /* Carte clé : à partir d'un numéro, toujours la même grille de 25 couleurs.
    Deux téléphones qui tapent le même numéro voient donc la même carte, sans Internet.
-   r = rouge, b = bleu, n = Moldu (blanc), x = carte noire. L'équipe qui commence a 9 mots. */
+   r = rouge, b = vert, n = Moldu (blanc), x = carte noire. L'équipe qui commence a 9 mots. */
 (function (racine) {
   "use strict";
   function hasard(graine) { // mulberry32
