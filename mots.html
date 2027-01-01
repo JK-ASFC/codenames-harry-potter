@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e211b">
+<title>Mes mots · Mots de Sorciers</title>
+<meta name="description" content="Ajoute, modifie ou retire des mots du jeu.">
+<meta property="og:title" content="Mes mots · Mots de Sorciers"><meta property="og:description" content="Ajoute, modifie ou retire des mots du jeu.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/mots.js" defer></script>
+<script src="js/commun.js" defer></script>
+<script src="js/mes-mots.js" defer></script>
+
+</head>
+<body>
+<nav class="barre"><a class="marque" href="./">Mots de Sorciers</a><a href="enligne.html">En ligne</a><a href="table.html">Sur la table</a><a href="imprimer.html">Imprimer</a><a href="mots.html">Mes mots</a><a href="regles.html">Règles</a></nav>
+<main class="page">
+<h1>Mes mots</h1>
+<p>Ajoute des mots, ou touche un mot de la liste pour le modifier ou le retirer. Tes changements restent sur cet appareil : fais-les sur celui qui crée la partie ou qui imprime les cartes.</p>
+<p class="erreur" id="erreur" role="alert" hidden></p>
+<form id="f-ajout" class="bloc"><label for="nouveaux">Nouveaux mots, un par ligne ou séparés par des virgules</label><textarea id="nouveaux" rows="3" autocomplete="off"></textarea>
+<div class="rangee" style="margin-top:.7rem"><button>Ajouter</button><label class="case"><input type="checkbox" id="fan-ajout"> Pour grands fans seulement</label></div></form>
+<p id="info" role="status"></p>
+<label for="cherche">Chercher un mot</label><input id="cherche" type="search" autocomplete="off" style="margin-bottom:1rem">
+<div id="listes"></div>
+<div class="bloc"><h2>Garder ou partager ma liste</h2><p>Le fichier contient tes ajouts et tes changements. Ouvre-le sur un autre appareil pour y retrouver les mêmes mots. Il remplace la liste personnelle de cet appareil.</p>
+<div class="rangee"><button type="button" id="exporter">Télécharger ma liste</button><button type="button" class="sobre" id="importer">Ouvrir une liste</button><input type="file" id="fichier" accept=".json,application/json" aria-label="Fichier de mots" hidden><span class="rangee" id="zone-raz"></span></div></div>
+<dialog id="fiche" aria-labelledby="fiche-titre"><form id="f-mot" class="pile"><h2 id="fiche-titre">Modifier le mot</h2><p class="doux" id="origine" style="margin:0"></p><label for="mot">Mot, 24 caractères au plus</label><input id="mot" maxlength="24" autocomplete="off"><label class="case"><input type="checkbox" id="fan"> Pour grands fans seulement</label><p class="erreur" id="err-mot" role="alert" style="margin:0" hidden></p><button>Enregistrer</button><button type="button" class="sobre" id="retirer">Retirer du jeu</button><button type="button" class="sobre" id="remettre">Remettre le mot d'origine</button><button type="button" class="sobre" id="fermer">Fermer</button></form></dialog>
+</main>
+<footer><p>Jeu de fans gratuit, sans lien avec les ayants droit de Harry Potter ni avec l'éditeur de Codenames. Textes et dessins originaux.</p></footer>
+</body>
+</html>
