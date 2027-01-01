@@ -42,5 +42,5 @@ node test/mes-mots.js    # ajouter, modifier, retirer et partager des mots
 node test/anglais.js     # site et partie en anglais
 ```
 
-Polices : IM Fell English et Alegreya Sans (licence OFL, dans `fonts/`).
+Polices : Cinzel Decorative, IM Fell English et Alegreya Sans (licence OFL, dans `fonts/`). Le décor et les effets sont dessinés par `js/magie.js` ; un bouton en bas de page les coupe.
 Jeu gratuit, sans lien avec les ayants droit de Harry Potter ni avec l'éditeur de Codenames.

@@ -11,6 +11,7 @@
     "rouge": "red", "bleu": "blue", "Moldu": "Muggle", "carte noire": "black card", "retournée": "turned over", "montré par {nom}": "picked by {nom}",
     "Langue des mots": "Word language", "Pour tous": "For everyone", "Oui": "Yes", "Non": "No", "Fermer": "Close", "Rouges": "Red", "Bleus": "Blue",
     "Gardien du Secret": "Secret Keeper", "Chercheurs": "Seekers", "Jouer en ligne": "Play online",
+    "Activer les animations": "Turn on animations", "Couper les animations": "Turn off animations",
     // accueil
     "Un mot, un nombre, et pas de carte noire.": "One word, one number, and no black card.",
     "Le principe de Codenames dans le monde de Harry Potter : deux équipes, 25 mots sur la table, et un Gardien du Secret par équipe qui fait deviner les siens.": "Codenames in the world of Harry Potter: two teams, 25 words on the table, and a Secret Keeper on each team who helps the others guess theirs.",

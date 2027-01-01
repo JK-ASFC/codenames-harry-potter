@@ -1,7 +1,7 @@
 @font-face{font-family:Fell;src:url(../fonts/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Alegreya;font-weight:500;src:url(../fonts/alegreya-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Alegreya;font-weight:800;src:url(../fonts/alegreya-sans-latin-800-normal.woff2) format("woff2");font-display:swap}
-:root{--tapis:#17332b;--fond:#0e211b;--bord:#35594d;--papier:#f4ecdb;--papier2:#e4d8bf;--encre:#211b16;--clair:#f4ecdb;--doux:#b9cbc0;
+:root{--tapis:#1e1b4b;--fond:#15143c;--bord:#6c5f86;--papier:#f4ecdb;--papier2:#e4d8bf;--encre:#211b16;--clair:#f4ecdb;--doux:#d3cbe6;
   --or:#e3b34c;--r:#b02a22;--rc:#ffaea6;--b:#1f5f9e;--bc:#a9d2fb;--n:#cbbd9f;--x:#121012;--rayon:10px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -97,7 +97,6 @@ dialog .pile{display:grid;gap:.5rem}
 .pr{background:var(--r);color:#fff}.pb{background:var(--b);color:#fff}.pn{background:var(--n)}.px{background:#000;color:#fff}
 .regles li{margin-bottom:.5em;max-width:65ch}
 footer{padding:1.5rem 1rem;border-top:1px solid var(--bord);color:var(--doux);font-size:.95rem}footer p{margin:auto;max-width:1068px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .carte .mot{overflow-wrap:anywhere}
 textarea{font:500 1.125rem/1.4 Alegreya,sans-serif;width:100%;padding:.6rem .8rem;border-radius:var(--rayon);border:1.5px solid var(--bord);background:var(--papier);color:var(--encre);resize:vertical}
 .case{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;margin:0;min-height:44px}.case input{width:22px;min-height:22px;height:22px;accent-color:var(--or)}
